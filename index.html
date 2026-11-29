@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Invitación a Alex's &amp; Alan's Birthday Party: lunes 21 de diciembre, 3:30 p.m., Casita de Alex, Tepic.">
+<meta name="theme-color" content="#F1EDE2">
+<title>Alex's &amp; Alan's Birthday Party</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Great+Vibes&family=Libre+Bodoni:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="card">
+  <section class="stage" aria-labelledby="titulo">
+    <span class="piece p-line" style="--d:.1s" aria-hidden="true"><img src="assets/line.png" alt="" draggable="false"></span>
+    <span class="piece p-line-l" style="--d:.1s" aria-hidden="true"><img src="assets/line-left.png" alt="" draggable="false"></span>
+    <span class="piece p-bow" style="--d:.1s" aria-hidden="true"><img src="assets/bow.png" alt="" draggable="false"></span>
+    <span class="piece p-star-tl" style="--d:.7s;--td:0s;--rot:-6deg" aria-hidden="true"><img src="assets/star-tl.png" alt="" class="tw" draggable="false"></span>
+    <span class="piece p-star-r" style="--d:.9s;--td:-1.2s;--rot:6deg" aria-hidden="true"><img src="assets/star-r.png" alt="" class="tw" draggable="false"></span>
+    <span class="piece p-balloons" style="--d:.6s;--td:-.8s;--rot:1.6deg;--lift:14px" aria-hidden="true"><img src="assets/balloons.png" alt="" class="fl bal" draggable="false"></span>
+    <span class="piece p-star-chrome" style="--d:1s;--td:-2s;--rot:-5deg;--lift:8px" aria-hidden="true"><img src="assets/star-chrome.png" alt="" class="fl" draggable="false"></span>
+    <span class="piece p-star-small" style="--d:1.1s;--td:-.5s;--rot:8deg" aria-hidden="true"><img src="assets/star-small.png" alt="" class="tw" draggable="false"></span>
+    <span class="piece p-star-tiny" style="--d:1.2s;--td:-1.8s;--rot:-8deg" aria-hidden="true"><img src="assets/star-tiny.png" alt="" class="tw" draggable="false"></span>
+    <span class="piece p-star-silver-1" style="--d:1.15s;--td:-2.6s;--rot:5deg" aria-hidden="true"><img src="assets/star-silver-1.png" alt="" class="tw" draggable="false"></span>
+    <span class="piece p-star-silver-2" style="--d:1.3s;--td:-1s;--rot:-5deg" aria-hidden="true"><img src="assets/star-silver-2.png" alt="" class="tw" draggable="false"></span>
+    <span class="piece p-star-bl" style="--d:1.4s;--td:-3s;--rot:6deg" aria-hidden="true"><img src="assets/star-bl.png" alt="" class="tw" draggable="false"></span>
+    <span class="piece p-photo" style="--d:.5s" aria-hidden="true">
+      <img src="assets/photo.png" alt="" draggable="false">
+      <span class="glow" style="left:48.8%;top:2.1%"></span>
+      <span class="glow" style="left:59.2%;top:2.4%;--g:-.9s"></span>
+      <span class="sub" style="left:22.2%;top:15.6%;width:5.8%"><img class="sp" style="--td:0s" src="assets/sparkle-1.png" alt="" draggable="false"></span>
+      <span class="sub" style="left:23.4%;top:23.5%;width:9.2%"><img class="sp" style="--td:-1.3s" src="assets/sparkle-2.png" alt="" draggable="false"></span>
+    </span>
+
+    <div class="copy">
+      <p class="t hb" style="--d:.5s">Happy Birthday</p>
+      <h1 id="titulo" class="t n22" style="--d:.8s"><span>22</span></h1>
+      <p class="t names" style="--d:1.1s">Alex's &amp; Alan's</p>
+      <p class="t invite" style="--d:1.3s">te invitamos a celebrar<br>nuestro cumpleaños</p>
+      <div class="t details" style="--d:1.5s">
+        <p><time datetime="2026-12-21T15:30">Día: Lunes 21 De Diciembre</time></p>
+        <p>Hora: 3:30 p.m.</p>
+        <p>lugar: Casita de Alex</p>
+      </div>
+      <address class="t addr" style="--d:1.7s"><a href="https://maps.app.goo.gl/nZXR8SzvGuzemn8C6" target="_blank" rel="noopener">P.Novillero 74A, Lomas de la Cruz, 63037 Tepic, Nay.</a></address>
+      <p class="t bring" style="--d:1.9s">Trae tu propio pisto</p>
+    </div>
+  </section>
+
+  <section class="rsvp" aria-labelledby="rsvp-titulo">
+    <h2 id="rsvp-titulo">Confirma tu asistencia</h2>
+    <p>Dinos cuántos van a venir para apartar sus lugares.</p>
+    <form action="https://formspree.io/f/xjygapew" method="POST" class="rsvp-form-container">
+      <div class="input-group">
+        <label for="nombre">Nombre Completo:</label>
+        <input type="text" id="nombre" name="Nombre" placeholder="Ej. Alan Andres" autocomplete="name" required>
+      </div>
+      <div class="input-group">
+        <label for="invitados">¿Cuántos llevarás? (Contándote a ti):</label>
+        <input type="number" id="invitados" name="Numero_de_Personas" min="1" inputmode="numeric" placeholder="Ej. 2" required>
+      </div>
+      <button type="submit" class="rsvp-submit-btn">¡Confirmar Asistencia!</button>
+    </form>
+  </section>
+</main>
+<audio id="bgm" src="assets/cancion-22.mp3" loop preload="auto" playsinline></audio>
+<script src="script.js" defer></script>
+</body>
+</html>
