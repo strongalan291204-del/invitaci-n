@@ -74,6 +74,36 @@ body{margin:0;display:flex;justify-content:center;min-height:100dvh;background:#
 .rsvp-submit-btn:disabled{opacity:.7;cursor:wait}
 .confetti{position:fixed;inset:0;z-index:999;pointer-events:none}
 
+/* ===== Dress Code ===== */
+.wrap{position:relative;display:flow-root}
+.dress{--s:1cqw;position:relative;width:100%;margin:0 auto;padding:calc(var(--s)*7) calc(var(--s)*5) calc(var(--s)*12);text-align:center}
+.dress > :not(.dress-star){position:relative;z-index:1}
+.dress-star{position:absolute;z-index:0;pointer-events:none}
+.dress-star img{display:block;width:100%;height:auto}
+.dress-star-l{left:calc(var(--s)*3.5);top:calc(var(--s)*5);width:calc(var(--s)*10)}
+.dress-star-r{right:calc(var(--s)*3.5);top:calc(var(--s)*12);width:calc(var(--s)*10)}
+.dress-title{margin:0;font:400 calc(var(--s)*15)/1 'Great Vibes',cursive}
+.dress-sub{margin:calc(var(--s)*1) 0 0;font:400 calc(var(--s)*5.4)/1.1 'Abril Fatface',serif}
+.dress-text{max-width:calc(var(--s)*76);margin:calc(var(--s)*3.4) auto calc(var(--s)*7);font:400 calc(var(--s)*4.1)/1.45 'Libre Bodoni',serif;text-wrap:balance}
+.palette{padding:calc(var(--s)*4.5) calc(var(--s)*4.5) calc(var(--s)*3.6);background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
+.swatches{display:flex;gap:calc(var(--s)*1);height:calc(var(--s)*40);margin:0;padding:calc(var(--s)*1.6) 0 0;list-style:none}
+.sw{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;justify-content:center;background:var(--c);border-radius:calc(var(--s)*2.2);cursor:pointer;outline:none;transform-origin:bottom;
+  transition:flex-grow .45s cubic-bezier(.34,1.3,.64,1),transform .35s ease,box-shadow .35s ease}
+.sw.light{box-shadow:inset 0 0 0 1px rgba(11,11,11,.24)}
+.sw:hover,.sw:focus-visible{flex-grow:2.4;transform:translateY(calc(var(--s)*-1.4));box-shadow:0 calc(var(--s)*1.6) calc(var(--s)*2.6) rgba(11,11,11,.26)}
+.sw.light:hover,.sw.light:focus-visible{box-shadow:inset 0 0 0 1px rgba(11,11,11,.24),0 calc(var(--s)*1.6) calc(var(--s)*2.6) rgba(11,11,11,.22)}
+.sw:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.hex{margin-bottom:calc(var(--s)*3);writing-mode:vertical-rl;transform:rotate(180deg);font:700 max(10px,calc(var(--s)*2.6))/1 'Libre Bodoni',serif;letter-spacing:.06em;color:#0b0b0b;opacity:0;transition:opacity .3s ease}
+.sw.dark .hex{color:#fff}
+.sw:hover .hex,.sw:focus-visible .hex{opacity:1}
+.scale{display:flex;justify-content:space-between;margin:calc(var(--s)*3.4) 0 0;font:400 max(.74rem,calc(var(--s)*3))/1 'Libre Bodoni',serif;letter-spacing:.16em;text-transform:uppercase}
+/* Aparición al hacer scroll (solo si hay JavaScript y no se pidió menos movimiento) */
+html.js-reveal [data-r]{opacity:0;transform:translateY(calc(var(--s)*4));transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+html.js-reveal [data-r].is-in{opacity:1;transform:none}
+html.js-reveal .palette:not(.is-in) .sw{opacity:0}
+.palette.is-in .sw{animation:sw-in .75s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*70ms) backwards}
+@keyframes sw-in{from{opacity:0;transform:translateY(calc(var(--s)*7)) scaleY(.45)}to{opacity:1;transform:none}}
+
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(7%)}to{opacity:1;transform:none}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -88,7 +118,9 @@ body{margin:0;display:flex;justify-content:center;min-height:100dvh;background:#
 @media (min-width:1100px){
   :root{--H:clamp(620px,100svh,1000px)}
   body{display:block;background:var(--bg)}
-  .card{width:100%;max-width:none;height:var(--H);box-shadow:none;--u:min(1cqw,calc(var(--H)*.0095));--k:calc(var(--u)/9)}
+  .card{width:100%;max-width:none;box-shadow:none;--u:min(1cqw,calc(var(--H)*.0095));--k:calc(var(--u)/9)}
+  .wrap{height:var(--H)}
+  .dress{--s:8.4px;max-width:calc(var(--s)*100)}
   .stage{position:absolute;inset:0;aspect-ratio:auto}
   .copy{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.1);position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:calc(var(--u)*62);padding:0}
   .t{position:static;transform:none;animation-name:text-in-d}
