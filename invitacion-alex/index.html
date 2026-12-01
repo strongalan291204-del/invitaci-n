@@ -13,6 +13,7 @@
 </head>
 <body>
 <main class="card">
+  <div class="wrap">
   <section class="stage" aria-labelledby="titulo">
     <span class="piece p-line" style="--d:.1s" aria-hidden="true"><img src="assets/line.png" alt="" draggable="false"></span>
     <span class="piece p-line-l" style="--d:.1s" aria-hidden="true"><img src="assets/line-left.png" alt="" draggable="false"></span>
@@ -63,6 +64,33 @@
       </div>
       <button type="submit" class="rsvp-submit-btn">¡Confirmar Asistencia!</button>
     </form>
+  </section>
+  </div>
+
+  <!-- ===== Dress Code ===== -->
+  <section class="dress" aria-labelledby="dress-titulo">
+    <span class="dress-star dress-star-l" aria-hidden="true"><img class="tw" style="--td:-.6s;--rot:-6deg" src="assets/star-silver-2.png" alt="" draggable="false"></span>
+    <span class="dress-star dress-star-r" aria-hidden="true"><img class="fl" style="--td:-1.4s;--rot:5deg;--lift:6px" src="assets/star-chrome.png" alt="" draggable="false"></span>
+    <h2 id="dress-titulo" class="dress-title" data-r>Dress Code</h2>
+    <p class="dress-sub" data-r></p>
+    <!-- Texto editable: cambia este párrafo por el mensaje que quieras -->
+    <p class="dress-text" data-r>Para vernos increíbles juntos, te invitamos a vestir en tonos blanco, plateado, gris o negro. ¡Elige tu favorito de la paleta!</p>
+    <div class="palette" data-r>
+      <!-- Paleta de blanco (izquierda) a negro (derecha). Para cambiar un tono edita su --c y el texto del hex -->
+      <ul class="swatches" aria-label="Paleta de colores, de blanco a negro">
+        <li class="sw light" style="--c:#FFFFFF;--i:0" tabindex="0"><span class="hex">#FFFFFF</span></li>
+        <li class="sw light" style="--c:#E2E2E2;--i:1" tabindex="0"><span class="hex">#E2E2E2</span></li>
+        <li class="sw light" style="--c:#C6C6C6;--i:2" tabindex="0"><span class="hex">#C6C6C6</span></li>
+        <li class="sw light" style="--c:#AAAAAA;--i:3" tabindex="0"><span class="hex">#AAAAAA</span></li>
+        <li class="sw" style="--c:#8D8D8D;--i:4" tabindex="0"><span class="hex">#8D8D8D</span></li>
+        <li class="sw dark" style="--c:#717171;--i:5" tabindex="0"><span class="hex">#717171</span></li>
+        <li class="sw dark" style="--c:#555555;--i:6" tabindex="0"><span class="hex">#555555</span></li>
+        <li class="sw dark" style="--c:#383838;--i:7" tabindex="0"><span class="hex">#383838</span></li>
+        <li class="sw dark" style="--c:#1C1C1C;--i:8" tabindex="0"><span class="hex">#1C1C1C</span></li>
+        <li class="sw dark" style="--c:#000000;--i:9" tabindex="0"><span class="hex">#000000</span></li>
+      </ul>
+      <p class="scale" aria-hidden="true"><span>Blanco</span><span>Negro</span></p>
+    </div>
   </section>
 </main>
 <audio id="bgm" src="assets/cancion-22.mp3" loop preload="auto" playsinline></audio>

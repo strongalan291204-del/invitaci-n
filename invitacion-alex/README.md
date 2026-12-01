@@ -14,3 +14,4 @@ También funciona abriendo `index.html` con doble clic en el navegador.
 - El formulario envía a Formspree (`https://formspree.io/f/xjygapew`) y requiere internet.
 - Las tipografías vienen de Google Fonts y también requieren internet.
 - La canción está en `assets/cancion-22.mp3` y suena en bucle sin botón. Los navegadores solo permiten el sonido después del primer toque o clic de la persona, así que empieza en ese momento.
+- **Dress Code:** sección al final de la página (`<section class="dress">` en `index.html`). El texto está en el párrafo `.dress-text`; la paleta son 10 `<li class="sw">` (blanco a negro) y cada tono se cambia en su `--c`.

@@ -82,3 +82,19 @@
     if (started && !document.hidden && !audio.ended) setTimeout(() => audio.play().catch(() => {}), 300);
   });
 })();
+
+// Dress Code: aparece suavemente al llegar con el scroll.
+(() => {
+  const items = document.querySelectorAll('[data-r]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!items.length || reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('is-in');
+      io.unobserve(en.target);
+    });
+  }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  items.forEach(el => io.observe(el));
+})();
